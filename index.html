@@ -28,9 +28,21 @@ h1{font-size:clamp(34px,8vw,58px);margin:8px 0;line-height:1.05}h2{font-size:cla
 .legend{list-style:none;margin:10px 0 2px;padding:10px 12px;background:#fffdf6;border:1px solid #e3d2ae;border-radius:10px;display:grid;grid-template-columns:1fr 1fr;gap:3px 18px;font-size:15px;line-height:1.35;max-height:34%;overflow:auto}
 .legend li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.legend b{display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;background:#b5461f;color:#fff8ec;border-radius:50%;font-size:13px;margin-right:4px}.legend span{color:#7a5c38;font-size:13px}
 @media(max-width:560px){.legend{font-size:13.5px;gap:3px 10px;padding:8px}.legend b{min-width:21px;height:21px;line-height:21px;font-size:12px}}
+
+.mainimg,.smallimgs{position:relative;z-index:6}.mainimg img,.smallimgs img{cursor:zoom-in}
+#lightbox{position:fixed;inset:0;background:rgba(20,14,8,.96);z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:54px 12px 18px}
+#lightbox.open{display:flex}
+#lbimg{max-width:100%;max-height:calc(100dvh - 130px);object-fit:contain;border:4px solid #fff8ec;box-shadow:0 8px 40px #000}
+#lbcap{color:#f3e7cf;font-size:19px;margin:14px 40px 0;text-align:center}
+#lbcap span{color:#c9a86a;font-size:14px;letter-spacing:2px;text-transform:uppercase;display:block}
+#lightbox button{position:absolute;background:rgba(43,33,24,.85);border:1px solid #c9a86a;color:#f3e7cf;font-family:inherit;cursor:pointer;border-radius:50%;width:48px;height:48px;font-size:24px;line-height:1}
+#lbclose{top:12px;right:12px}
+#lbprev{left:10px;top:50%;transform:translateY(-50%)}
+#lbnext{right:10px;top:50%;transform:translateY(-50%)}
+@media(max-width:560px){#lbprev{left:4px}#lbnext{right:4px}#lightbox button{width:42px;height:42px}}
 </style></head><body>
 <div id="book">
-<section class="page cover"><img class="coverimg" src="fotos/rocamadour/2.jpg" alt="Rocamadour"><div class="coverbox"><p class="kicker">LIBRO DE VIAJE · AGOSTO 2022</p><h1>España y Francia<br>en carro</h1><p class="sub">Pablo, Patricia, Mariana, Eliana<br>y Pablo papá</p><p class="sub2">13 al 28 de agosto de 2022 · 4.809,9 km</p><p class="hint">Toca la derecha o usa las flechas para pasar las hojas →</p></div></section><section class="page mappage"><p class="kicker">LA RUTA · AGOSTO 2022</p><h2>La ruta · España</h2><p class="date">Madrid a la frontera, y el regreso por Bilbao</p>
+<section class="page cover"><img class="coverimg" src="fotos/rocamadour/2.jpg" alt="Rocamadour"><div class="coverbox"><p class="kicker">LIBRO DE VIAJE · AGOSTO 2022</p><h1>España y Francia<br>en carro</h1><p class="sub">Pablo, Patricia, Mariana, Eliana<br>y Pablo papá</p><p class="sub2">13 al 28 de agosto de 2022 · 4.809,9 km</p><p class="hint">Toca una foto para agrandarla · flechas o desliza para pasar las hojas →</p></div></section><section class="page mappage"><p class="kicker">LA RUTA · AGOSTO 2022</p><h2>La ruta · España</h2><p class="date">Madrid a la frontera, y el regreso por Bilbao</p>
 <svg class="mapsvg" viewBox="0 0 820 620" role="img" aria-label="La ruta · España">
 <rect width="820" height="620" rx="14" fill="#dfe9e4"/>
 <polygon points="76,70 168,63 346,63 458,89 474,76 550,129 642,149 714,155 709,195 663,228 591,267 535,346 515,445 443,531 326,531 275,577 229,544 198,498 173,498 96,511 101,412 71,386 96,247 101,168 76,116" fill="#f3e3bd" stroke="#c9a86a" stroke-width="3" stroke-linejoin="round"/>
@@ -62,6 +74,7 @@ h1{font-size:clamp(34px,8vw,58px);margin:8px 0;line-height:1.05}h2{font-size:cla
 <div id="index"><h2>Índice de la ruta</h2><button data-go="0">Portada</button><button data-go="1">La ruta · España <span>mapa</span></button><button data-go="2">La ruta · Francia sur <span>mapa</span></button><button data-go="3">La ruta · Francia norte <span>mapa</span></button><button data-go="4">Bogotá · El Dorado <span>13 de agosto de 2022</span></button><button data-go="5">Madrid <span>13 de agosto de 2022</span></button><button data-go="6">Calatayud <span>14 de agosto de 2022</span></button><button data-go="7">Zaragoza <span>14 de agosto de 2022</span></button><button data-go="8">Adahuesca <span>14 de agosto de 2022</span></button><button data-go="9">Alquézar <span>14 y 15 de agosto de 2022</span></button><button data-go="10">Adahuesca <span>15 de agosto de 2022</span></button><button data-go="11">Barcelona <span>15 de agosto de 2022</span></button><button data-go="12">Le Perthus <span>15 de agosto de 2022</span></button><button data-go="13">Paraje Natural de la Albera <span>15 de agosto de 2022</span></button><button data-go="14">Lunel-Viel <span>16 de agosto de 2022</span></button><button data-go="15">Le Grau-du-Roi <span>16 de agosto de 2022</span></button><button data-go="16">Marsella <span>16 de agosto de 2022</span></button><button data-go="17">Niza <span>16 y 17 de agosto de 2022</span></button><button data-go="18">Vérignon <span>17 de agosto de 2022</span></button><button data-go="19">La Palud-sur-Verdon <span>17 de agosto de 2022</span></button><button data-go="20">Gargantas del Verdon <span>17 de agosto de 2022</span></button><button data-go="21">Moustiers-Sainte-Marie <span>17 de agosto de 2022</span></button><button data-go="22">Céreste <span>17 de agosto de 2022</span></button><button data-go="23">Parque Natural del Luberon <span>17 de agosto de 2022</span></button><button data-go="24">Saignon <span>17 de agosto de 2022</span></button><button data-go="25">Gordes <span>17 de agosto de 2022</span></button><button data-go="26">Gorges du Tarn <span>18 de agosto de 2022</span></button><button data-go="27">Parque Nacional de las Cevenas <span>18 de agosto de 2022</span></button><button data-go="28">Villefranche-de-Panat <span>18 de agosto de 2022</span></button><button data-go="29">Brousse-le-Château <span>18 de agosto de 2022</span></button><button data-go="30">Cordes-sur-Ciel <span>18 de agosto de 2022</span></button><button data-go="31">Najac <span>18 de agosto de 2022</span></button><button data-go="32">Sanvensa <span>18 y 19 de agosto de 2022</span></button><button data-go="33">Belcastel <span>19 de agosto de 2022</span></button><button data-go="34">Conques-en-Rouergue <span>19 de agosto de 2022</span></button><button data-go="35">Causses du Quercy <span>19 de agosto de 2022</span></button><button data-go="36">Rocamadour <span>19 de agosto de 2022</span></button><button data-go="37">París <span>20 y 21 de agosto de 2022</span></button><button data-go="38">Arco de Triunfo <span>20 y 21 de agosto de 2022</span></button><button data-go="39">Puteaux <span>20 de agosto de 2022</span></button><button data-go="40">Torre Eiffel <span>21 de agosto de 2022</span></button><button data-go="41">Saint-Ouen-sur-Seine <span>21 de agosto de 2022</span></button><button data-go="42">Chessy · Disneyland Paris <span>22 de agosto de 2022</span></button><button data-go="43">París <span>23 de agosto de 2022</span></button><button data-go="44">Chartres <span>24 de agosto de 2022</span></button><button data-go="45">Orleans <span>24 de agosto de 2022</span></button><button data-go="46">Burdeos <span>24 de agosto de 2022</span></button><button data-go="47">Pessac <span>25 de agosto de 2022</span></button><button data-go="48">Saint-Étienne-de-Lisse <span>25 de agosto de 2022</span></button><button data-go="49">Saint-Émilion <span>25 de agosto de 2022</span></button><button data-go="50">Thénac · Plum Village <span>25 de agosto de 2022</span></button><button data-go="51">Loubès-Bernac <span>25 de agosto de 2022</span></button><button data-go="52">Orthez <span>26 de agosto de 2022</span></button><button data-go="53">Bilbao <span>26 de agosto de 2022</span></button><button data-go="54">Zumaya <span>26 de agosto de 2022</span></button><button data-go="55">Alcobendas <span>27 de agosto de 2022</span></button><button data-go="56">Madrid <span>27 de agosto de 2022</span></button><button data-go="57">Bogotá <span>28 de agosto de 2022</span></button></div>
 <div id="bar"><button id="prev">← Anterior</button><button id="idxbtn">Índice</button><span id="counter"></span><button id="next">Siguiente →</button></div>
 </div>
+<div id="lightbox" role="dialog" aria-label="Foto ampliada"><button id="lbclose" aria-label="Cerrar">×</button><button id="lbprev" aria-label="Foto anterior">‹</button><img id="lbimg" alt=""><p id="lbcap"></p><button id="lbnext" aria-label="Foto siguiente">›</button></div>
 <script>
 const pages=[...document.querySelectorAll('.page')];let cur=0;
 function show(i,dir){cur=Math.max(0,Math.min(pages.length-1,i));pages.forEach((p,k)=>p.classList.toggle('active',k===cur));
@@ -72,11 +85,35 @@ document.getElementById('next').onclick=()=>show(cur+1,1);
 document.getElementById('prev').onclick=()=>show(cur-1,-1);
 document.getElementById('zr').onclick=()=>show(cur+1,1);
 document.getElementById('zl').onclick=()=>show(cur-1,-1);
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(cur+1,1);if(e.key==='ArrowLeft')show(cur-1,-1)});
+document.addEventListener('keydown',e=>{if(lb.classList.contains('open')){if(e.key==='Escape')closeLB();if(e.key==='ArrowRight')stepLB(1);if(e.key==='ArrowLeft')stepLB(-1);return}if(e.key==='ArrowRight'||e.key===' ')show(cur+1,1);if(e.key==='ArrowLeft')show(cur-1,-1)});
 let tx=null;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX);
-document.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(d<-40)show(cur+1,1);if(d>40)show(cur-1,-1);tx=null});
+document.addEventListener('touchend',e=>{if(tx===null||lb.classList.contains('open')){tx=null;return}const d=e.changedTouches[0].clientX-tx;if(d<-40)show(cur+1,1);if(d>40)show(cur-1,-1);tx=null});
 const idx=document.getElementById('index');
 document.getElementById('idxbtn').onclick=()=>idx.classList.toggle('open');
 idx.querySelectorAll('button').forEach(b=>b.onclick=()=>{idx.classList.remove('open');show(+b.dataset.go,1)});
+
+const lb=document.getElementById('lightbox'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap');
+let lbList=[],lbI=0,lbName='',lbDate='';
+function renderLB(){lbimg.src=lbList[lbI].src;lbimg.alt=lbName;
+lbcap.innerHTML='<span>'+lbDate+'</span>'+lbName+(lbList.length>1?' · '+(lbI+1)+' de '+lbList.length:'');
+document.getElementById('lbprev').style.display=lbList.length>1?'':'none';
+document.getElementById('lbnext').style.display=lbList.length>1?'':'none';}
+function openLB(page,img){lbList=[...page.querySelectorAll('.mainimg img,.smallimgs img')];lbI=lbList.indexOf(img);
+const h=page.querySelector('h2'),k=page.querySelector('.caption .kicker');
+lbName=h?h.textContent:img.alt;lbDate=k?k.textContent:'';
+renderLB();lb.classList.add('open');}
+function closeLB(){lb.classList.remove('open');lbimg.removeAttribute('src');}
+function stepLB(d){lbI=(lbI+d+lbList.length)%lbList.length;renderLB();}
+document.querySelectorAll('.page.place').forEach(page=>{
+page.querySelectorAll('.mainimg img,.smallimgs img').forEach(img=>{
+img.addEventListener('click',e=>{e.stopPropagation();openLB(page,img);});});});
+document.getElementById('lbclose').onclick=closeLB;
+document.getElementById('lbprev').onclick=e=>{e.stopPropagation();stepLB(-1);};
+document.getElementById('lbnext').onclick=e=>{e.stopPropagation();stepLB(1);};
+lb.addEventListener('click',e=>{if(e.target===lb)closeLB();});
+let lbtx=null;
+lb.addEventListener('touchstart',e=>lbtx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{if(lbtx===null)return;const d=e.changedTouches[0].clientX-lbtx;
+if(d<-40)stepLB(1);if(d>40)stepLB(-1);lbtx=null;});
 show(0,1);
 </script></body></html>
